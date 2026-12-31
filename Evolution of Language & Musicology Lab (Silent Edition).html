@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>භාෂාවේ පරිණාමය සහ සංගීතවේදය | Evolution of Language & Musicology Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --card: #FFFFFF;
+      --card-soft: #F4F1EA;
+      --ink: #1C2430;
+      --muted: #5A6475;
+      --border: #E5E0D5;
+      --lang: #1D6F6D;
+      --lang-soft: #EAF4F3;
+      --music: #C86D3B;
+      --music-soft: #FBF1EB;
+      --shared: #3F4E8C;
+      --shared-soft: #EEF0F8;
+      --radius: 16px;
+      --shadow: 0 6px 24px -10px rgba(28, 36, 48, 0.08), 0 1px 3px rgba(28, 36, 48, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans Sinhala', 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif { font-family: 'Newsreader', Georgia, serif; }
+    .font-en { font-family: 'Inter', system-ui, sans-serif; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---- HEADER & NAV ---- */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 0.95rem; line-height: 1.25; }
+    .silent-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.68rem; font-weight: 600; color: var(--shared);
+      background: var(--shared-soft); border: 1px solid #D5DAF0;
+      padding: 2px 9px; border-radius: 999px; letter-spacing: 0.02em;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-group {
+      display: inline-flex; background: #fff; border: 1px solid var(--border);
+      border-radius: 10px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+    }
+    .lang-btn.active { background: var(--ink); color: #fff; }
+    .btn-print {
+      border: 1px solid var(--ink); background: var(--ink); color: #fff;
+      padding: 7px 13px; border-radius: 10px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+      transition: opacity 0.2s ease;
+    }
+    .btn-print:hover { opacity: 0.88; }
+
+    .pill-nav {
+      display: flex; gap: 6px; overflow-x: auto; padding: 0 0 10px;
+      scrollbar-width: none;
+    }
+    .pill-nav::-webkit-scrollbar { display: none; }
+    .pill-link {
+      flex-shrink: 0; text-decoration: none; font-size: 0.78rem; font-weight: 600;
+      color: var(--muted); background: #fff; border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 999px; transition: all 0.2s ease;
+    }
+    .pill-link:hover { border-color: var(--lang); color: var(--lang); }
+
+    /* ---- CARDS & LAYOUT ---- */
+    main { padding: 28px 0 70px; display: flex; flex-direction: column; gap: 48px; }
+    section { scroll-margin-top: 112px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px;
+    }
+    @media (min-width: 768px) { .card { padding: 30px; } }
+    .card-soft {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .section-head { margin-bottom: 18px; }
+    .eyebrow {
+      font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em; color: var(--shared); margin-bottom: 4px;
+    }
+    h1 { font-size: clamp(1.6rem, 3.2vw, 2.55rem); line-height: 1.25; margin: 0 0 10px; font-weight: 700; }
+    h2 { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.3; margin: 0 0 6px; font-weight: 700; }
+    h3 { font-size: 1.1rem; line-height: 1.35; margin: 0 0 6px; font-weight: 700; }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.85rem; }
+    .xs { font-size: 0.76rem; }
+
+    /* Bilingual stack helper */
+    .bi-en { display: block; font-family: 'Inter', sans-serif; font-size: 0.86em; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.5; }
+    body[data-lang="si"] .en-only { display: none !important; }
+    body[data-lang="en"] .si-only { display: none !important; }
+    body[data-lang="en"] .bi-en { color: inherit; font-size: inherit; font-weight: inherit; margin-top: 0; }
+
+    /* Grids */
+    .grid-2 { display: grid; gap: 20px; grid-template-columns: 1fr; }
+    .grid-3 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    .grid-4 { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+    .grid-5 { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-5 { grid-template-columns: repeat(5, 1fr); }
+    }
+    .grid-asymm { display: grid; gap: 22px; grid-template-columns: 1fr; align-items: center; }
+    @media (min-width: 900px) { .grid-asymm { grid-template-columns: 5fr 7fr; } }
+
+    /* Legend & Badges */
+    .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .legend-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: #fff; border: 1px solid var(--border);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Buttons & Tabs */
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: all 0.18s ease;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-lang.active { background: var(--lang); color: #fff; border-color: var(--lang); }
+    .btn-music.active { background: var(--music); color: #fff; border-color: var(--music); }
+    .btn-shared.active { background: var(--shared); color: #fff; border-color: var(--shared); }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+    /* Sliders */
+    input[type="range"].lab-slider {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      border-radius: 999px; outline: none; cursor: pointer;
+      background: linear-gradient(90deg, var(--lang) 0%, var(--shared) 50%, var(--music) 100%);
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 22px; height: 22px;
+      border-radius: 50%; background: #fff; border: 3px solid var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18); cursor: pointer;
+    }
+
+    /* Progress Bars */
+    .meter-wrap { margin-bottom: 10px; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+    .meter-track { width: 100%; height: 9px; background: #E9E4D9; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Collapsible Deep Theory Accordion */
+    details.deep-theory {
+      margin-top: 14px; border: 1px solid #D5DAF0; background: var(--shared-soft);
+      border-radius: 12px; padding: 10px 14px;
+    }
+    details.deep-theory summary {
+      cursor: pointer; font-weight: 700; font-size: 0.84rem; color: var(--shared);
+      list-style: none; display: flex; align-items: center; gap: 6px;
+    }
+    details.deep-theory summary::-webkit-details-marker { display: none; }
+    details.deep-theory summary::before { content: '+'; font-size: 1rem; font-weight: 700; }
+    details.deep-theory[open] summary::before { content: '−'; }
+    details.deep-theory .dt-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid #D5DAF0; font-size: 0.86rem; color: var(--ink); }
+
+    /* Visual Diagram Box */
+    .viz-box {
+      background: #FAF8F4; border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .viz-box svg, .viz-box canvas { width: 100%; height: auto; display: block; }
+
+    /* Animations */
+    @keyframes pulseWave {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .pulse-ring { transform-origin: center; animation: pulseWave 2.2s infinite ease-out; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--card-soft); font-weight: 700; }
+
+    /* Interactive hotspots */
+    .brain-spot { cursor: pointer; transition: opacity 0.25s ease, filter 0.2s ease, stroke-width 0.2s ease; }
+    .brain-spot:hover { filter: brightness(1.08); stroke-width: 3; }
+    .tree-node { cursor: pointer; transition: opacity 0.25s ease, stroke-width 0.2s ease; }
+
+    /* Quiz */
+    .quiz-opt {
+      display: block; width: 100%; text-align: left; padding: 10px 12px;
+      border: 1px solid var(--border); background: #fff; border-radius: 10px;
+      cursor: pointer; font-family: inherit; font-size: 0.86rem; transition: all 0.18s ease;
+    }
+    .quiz-opt:hover { border-color: var(--ink); }
+    .quiz-opt.correct { background: #E6F4F2; border-color: var(--lang); color: #124B49; font-weight: 700; }
+    .quiz-opt.wrong { background: #FCECE5; border-color: var(--music); color: #8A4019; }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--ink); color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; transition: transform 0.25s ease; z-index: 100;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ---- PRINT HANDOUT STYLES ---- */
+    @media print {
+      .site-header, .no-print, #toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; line-height: 1.5; }
+      .card { box-shadow: none !important; border: 1px solid #bbb !important; break-inside: avoid; padding: 16px !important; margin-bottom: 14px !important; }
+      details.deep-theory { border: 1px solid #aaa !important; background: #f8f8f8 !important; }
+      details.deep-theory .dt-body { display: block !important; }
+      main { gap: 16px !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body data-lang="bi">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#hero" class="brand">
+          <div class="brand-mark">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M2 12C5 6 8 18 11 12C14 6 17 18 22 12" stroke="#C86D3B" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M2 12H22" stroke="#1D6F6D" stroke-width="1.6" stroke-dasharray="2 3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              <span class="si-only">භාෂාවේ පරිණාමය සහ සංගීතවේදය</span>
+              <span class="en-only font-en"> · Evolution of Language & Musicology</span>
+            </div>
+            <span class="silent-pill">● Visual Simulation Mode · Silent Lecture Edition</span>
+          </div>
+        </a>
+        <div class="header-controls">
+          <div class="lang-group" role="group" aria-label="Language Switcher">
+            <button class="lang-btn" id="lbtn-si" onclick="setLang('si')">සිංහල</button>
+            <button class="lang-btn" id="lbtn-en" onclick="setLang('en')">English</button>
+            <button class="lang-btn active" id="lbtn-bi" onclick="setLang('bi')">ද්විභාෂා</button>
+          </div>
+          <button class="btn-print" onclick="window.print()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span data-key="print_btn"></span>
+          </button>
+        </div>
+      </div>
+      <nav class="pill-nav no-print" aria-label="Module Navigation">
+        <a class="pill-link" href="#mod1" data-key="nav1"></a>
+        <a class="pill-link" href="#mod2" data-key="nav2"></a>
+        <a class="pill-link" href="#mod3" data-key="nav3"></a>
+        <a class="pill-link" href="#mod4" data-key="nav4"></a>
+        <a class="pill-link" href="#mod5" data-key="nav5"></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="card">
+      <div class="eyebrow">University Musicology · Interactive Visual Handout</div>
+      <h1 data-key="hero_title"></h1>
+      <p class="muted" style="max-width: 780px;" data-key="hero_desc"></p>
+      <div class="legend-row">
+        <span class="legend-chip"><span class="dot" style="background:var(--lang)"></span><span data-key="leg_lang"></span></span>
+        <span class="legend-chip"><span class="dot" style="background:var(--music)"></span><span data-key="leg_music"></span></span>
+        <span class="legend-chip"><span class="dot" style="background:var(--shared)"></span><span data-key="leg_shared"></span></span>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 1: TIMELINE & LARYNX ANATOMY ==================== -->
+    <section id="mod1">
+      <div class="section-head">
+        <div class="eyebrow">Module 01 · Timeline & Vocal Tract Anatomy</div>
+        <h2 data-key="m1_title"></h2>
+        <p class="muted small" data-key="m1_sub"></p>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div id="timeline-btns" class="grid-5 no-print" style="margin-bottom:18px;"></div>
+        <div class="grid-asymm">
+          <div id="era-svg" class="viz-box" style="min-height:190px;"></div>
+          <div>
+            <div id="era-time" class="xs" style="font-weight:700;color:var(--shared);margin-bottom:4px;"></div>
+            <h3 id="era-title"></h3>
+            <p id="era-big" class="small"></p>
+            <div class="card-soft small"><strong data-key="evidence_lbl"></strong> <span id="era-ev"></span></div>
+            <details class="deep-theory">
+              <summary data-key="deep_lbl"></summary>
+              <div class="dt-body" id="era-deep"></div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Descended Larynx Interactive Diagram -->
+      <div class="card">
+        <div class="grid-asymm">
+          <div class="viz-box">
+            <svg viewBox="0 0 320 240" aria-label="Sagittal vocal tract cross-section">
+              <!-- Head outline -->
+              <path d="M90 220 L90 155 C60 140 55 70 105 42 C155 18 220 45 225 98 L242 118 L222 132 L222 162 C222 182 195 190 175 188 L175 220 Z" fill="#F4F1EA" stroke="#1C2430" stroke-width="2.2"/>
+              <!-- Nasal cavity -->
+              <path d="M165 72 Q195 66 218 102 L195 104 Q175 84 155 88 Z" fill="#E5E0D5"/>
+              <!-- Oral cavity -->
+              <path id="oral-cav" d="M135 128 Q175 112 222 122 L222 142 Q175 144 135 140 Z" fill="#EAF4F3" stroke="#1D6F6D" stroke-width="1.6"/>
+              <!-- Pharynx expanding downward -->
+              <rect id="pharynx-tube" x="122" y="130" width="22" height="22" rx="8" fill="#EEF0F8" stroke="#3F4E8C" stroke-width="1.6"/>
+              <!-- Larynx / Vocal folds moving down -->
+              <g id="larynx-group" transform="translate(0, 0)">
+                <rect x="118" y="146" width="30" height="12" rx="5" fill="#C86D3B" stroke="#1C2430" stroke-width="1.4"/>
+                <line x1="124" y1="152" x2="142" y2="152" stroke="#FFFFFF" stroke-width="1.8"/>
+                <text x="155" y="156" font-size="10" font-weight="700" fill="#C86D3B">Larynx</text>
+              </g>
+              <!-- Vowel Space Triangle inset -->
+              <g transform="translate(18, 152)">
+                <rect x="0" y="0" width="66" height="62" rx="8" fill="#FFFFFF" stroke="#E5E0D5"/>
+                <polygon id="vowel-tri" points="22,22 44,24 33,38" fill="rgba(29,111,109,0.22)" stroke="#1D6F6D" stroke-width="2"/>
+                <text x="8" y="16" font-size="9" font-weight="700" fill="#1D6F6D">i</text>
+                <text x="50" y="16" font-size="9" font-weight="700" fill="#1D6F6D">u</text>
+                <text x="30" y="56" font-size="9" font-weight="700" fill="#1D6F6D">a</text>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <h3 data-key="larynx_title"></h3>
+            <p class="small muted" data-key="larynx_sub"></p>
+            <div style="margin:14px 0;">
+              <div class="meter-label"><span class="xs" data-key="larynx_left"></span><span id="larynx-pct" class="xs">50%</span><span class="xs" data-key="larynx_right"></span></div>
+              <input type="range" min="0" max="100" value="50" class="lab-slider" oninput="updateLarynx(this.value)" aria-label="Descended Larynx Morph"/>
+            </div>
+            <div class="meter-wrap">
+              <div class="meter-label"><span data-key="bar_vowel"></span><span id="vowel-val">55%</span></div>
+              <div class="meter-track"><div id="vowel-bar" class="meter-fill" style="width:55%;background:var(--lang);"></div></div>
+            </div>
+            <div class="meter-wrap">
+              <div class="meter-label"><span data-key="bar_choke"></span><span id="choke-val">50%</span></div>
+              <div class="meter-track"><div id="choke-bar" class="meter-fill" style="width:50%;background:var(--music);"></div></div>
+            </div>
+            <details class="deep-theory">
+              <summary data-key="deep_lbl"></summary>
+              <div class="dt-body" data-key="larynx_deep"></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2: THEORY SIMULATION LAB ==================== -->
+    <section id="mod2">
+      <div class="section-head">
+        <div class="eyebrow">Module 02 · Advanced Theory Simulation Lab (100% Visual)</div>
+        <h2 data-key="m2_title"></h2>
+        <p class="muted small" data-key="m2_sub"></p>
+      </div>
+
+      <div class="tab-row no-print">
+        <button class="btn active" id="ltab-a" onclick="switchLab('a')" data-key="tab_a"></button>
+        <button class="btn" id="ltab-b" onclick="switchLab('b')" data-key="tab_b"></button>
+        <button class="btn" id="ltab-c" onclick="switchLab('c')" data-key="tab_c"></button>
+        <button class="btn" id="ltab-d" onclick="switchLab('d')" data-key="tab_d"></button>
+      </div>
+
+      <!-- TAB A: MUSILANGUAGE -->
+      <div id="lab-a" class="card">
+        <h3 data-key="la_title"></h3>
+        <p class="small muted" data-key="la_big"></p>
+        <div class="viz-box" style="margin:14px 0;">
+          <svg id="musi-svg" viewBox="0 0 680 220" aria-label="Musilanguage divergence diagram">
+            <!-- Staff grid bottom right -->
+            <g opacity="0.25" stroke="#1C2430" stroke-width="1">
+              <line x1="340" y1="145" x2="660" y2="145"/><line x1="340" y1="160" x2="660" y2="160"/><line x1="340" y1="175" x2="660" y2="175"/>
+            </g>
+            <!-- Ancestral combined stream -->
+            <path d="M20 110 Q75 75 130 110 T240 110" fill="none" stroke="#3F4E8C" stroke-width="8" stroke-linecap="round"/>
+            <!-- Diverging top stream: Language -->
+            <path id="stream-lang" d="M240 110 C320 110 340 55 430 55 L650 55" fill="none" stroke="#1D6F6D" stroke-width="6" stroke-linecap="round"/>
+            <!-- Diverging bottom stream: Music -->
+            <path id="stream-music" d="M240 110 C320 110 340 165 430 165 L650 165" fill="none" stroke="#C86D3B" stroke-width="6" stroke-linecap="round"/>
+            <!-- Symbolic word blocks on Language -->
+            <g id="lang-blocks"></g>
+            <!-- Quantized pitch notes on Music -->
+            <g id="music-notes"></g>
+            <text x="24" y="88" font-size="11" font-weight="700" fill="#3F4E8C">Protolanguage / Musilanguage</text>
+            <text x="440" y="34" font-size="11" font-weight="700" fill="#1D6F6D">Language · Symbolic Referential Grammar</text>
+            <text x="440" y="200" font-size="11" font-weight="700" fill="#C86D3B">Music · Quantized Pitch & Isometric Beat</text>
+          </svg>
+        </div>
+        <div style="max-width:560px;">
+          <div class="meter-label"><span class="xs" data-key="la_sl_l"></span><span id="la-pct" class="xs">60%</span><span class="xs" data-key="la_sl_r"></span></div>
+          <input type="range" min="0" max="100" value="60" class="lab-slider" oninput="updateMusilanguage(this.value)" aria-label="Musilanguage evolutionary time"/>
+        </div>
+        <details class="deep-theory">
+          <summary data-key="deep_lbl"></summary>
+          <div class="dt-body" data-key="la_deep"></div>
+        </details>
+      </div>
+
+      <!-- TAB B: HMMMMMM & MOTHERESE CANVAS -->
+      <div id="lab-b" class="card hidden">
+        <h3 data-key="lb_title"></h3>
+        <p class="small muted" data-key="lb_big"></p>
+        <div class="tab-row no-print" style="margin:10px 0;">
+          <button class="btn xs" onclick="drawPreset('lullaby')" data-key="p_lull"></button>
+          <button class="btn xs" onclick="drawPreset('alert')" data-key="p_alert"></button>
+          <button class="btn xs" onclick="drawPreset('playful')" data-key="p_play"></button>
+          <button class="btn xs" onclick="drawPreset('command')" data-key="p_cmd"></button>
+          <button class="btn btn-shared active xs" id="seg-toggle" onclick="toggleSegmented()" data-key="seg_btn_cont"></button>
+          <button class="btn xs" onclick="clearCanvas()" data-key="clear_btn"></button>
+        </div>
+        <div class="viz-box" style="padding:8px;">
+          <canvas id="contour-canvas" width="760" height="220" style="cursor:crosshair;touch-action:none;background:#fff;border-radius:10px;"></canvas>
+        </div>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="card-soft small"><strong data-key="cm_range"></strong> <span id="cm-range-v">0%</span></div>
+          <div class="card-soft small"><strong data-key="cm_smooth"></strong> <span id="cm-smooth-v">0%</span></div>
+          <div class="card-soft small"><strong data-key="cm_slope"></strong> <span id="cm-slope-v">—</span></div>
+        </div>
+        <div id="hmm-traits" class="legend-row"></div>
+        <details class="deep-theory">
+          <summary data-key="deep_lbl"></summary>
+          <div class="dt-body" data-key="lb_deep"></div>
+        </details>
+      </div>
+
+      <!-- TAB C: VOCAL GROOMING (DUNBAR 1996) -->
+      <div id="lab-c" class="card hidden">
+        <div class="grid-asymm">
+          <div class="viz-box">
+            <svg id="groom-svg" viewBox="0 0 320 260" aria-label="Dunbar social network diagram"></svg>
+          </div>
+          <div>
+            <h3 data-key="lc_title"></h3>
+            <p class="small muted" data-key="lc_big"></p>
+            <div class="tab-row no-print" style="margin:10px 0;">
+              <button class="btn btn-music active xs" id="gm-phys" onclick="setGroomMode('physical')" data-key="gm_phys"></button>
+              <button class="btn btn-lang xs" id="gm-voc" onclick="setGroomMode('vocal')" data-key="gm_voc"></button>
+            </div>
+            <div style="margin:12px 0;">
+              <div class="meter-label"><span class="xs" data-key="gm_size"></span><span id="gm-size-v" class="xs">60</span></div>
+              <input type="range" min="10" max="200" value="60" class="lab-slider" oninput="setGroomSize(this.value)" aria-label="Group size"/>
+            </div>
+            <div class="meter-wrap">
+              <div class="meter-label"><span data-key="gm_time"></span><span id="gm-time-v">35%</span></div>
+              <div class="meter-track"><div id="gm-time-b" class="meter-fill" style="width:35%;background:var(--music);"></div></div>
+            </div>
+            <div class="meter-wrap">
+              <div class="meter-label"><span data-key="gm_bond"></span><span id="gm-bond-v">45%</span></div>
+              <div class="meter-track"><div id="gm-bond-b" class="meter-fill" style="width:45%;background:var(--lang);"></div></div>
+            </div>
+            <details class="deep-theory">
+              <summary data-key="deep_lbl"></summary>
+              <div class="dt-body" data-key="lc_deep"></div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB D: GREAT ADAPTATION DEBATE -->
+      <div id="lab-d" class="card hidden">
+        <h3 data-key="ld_title"></h3>
+        <p class="small muted" data-key="ld_big"></p>
+        <div class="grid-3" style="margin-top:14px;">
+          <!-- 1. Pinker Cheesecake -->
+          <div class="card-soft">
+            <div class="xs" style="font-weight:700;color:var(--music);">Pinker (1997) · By-Product</div>
+            <h4 style="margin:4px 0 8px;" data-key="pk_title"></h4>
+            <svg viewBox="0 0 220 120" style="width:100%;height:auto;margin-bottom:8px;">
+              <rect id="ck-1" x="20" y="92" width="180" height="18" rx="4" fill="#8C6239"/>
+              <rect id="ck-2" x="24" y="72" width="172" height="18" rx="4" fill="#C86D3B"/>
+              <rect id="ck-3" x="28" y="52" width="164" height="18" rx="4" fill="#3F4E8C"/>
+              <rect id="ck-4" x="32" y="32" width="156" height="18" rx="4" fill="#1D6F6D"/>
+              <path id="ck-5" d="M36 32 Q110 8 184 32 Z" fill="#CF9B3A"/>
+              <rect x="18" y="12" width="184" height="100" rx="6" fill="none" stroke="#1C2430" stroke-dasharray="4 4" opacity="0.25"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;gap:4px;font-size:0.78rem;">
+              <label><input type="checkbox" checked onchange="toggleCake(1,this.checked)"/> Language</label>
+              <label><input type="checkbox" checked onchange="toggleCake(2,this.checked)"/> Auditory Analysis</label>
+              <label><input type="checkbox" checked onchange="toggleCake(3,this.checked)"/> Emotional Calls</label>
+              <label><input type="checkbox" checked onchange="toggleCake(4,this.checked)"/> Expectancy / Habitat</label>
+              <label><input type="checkbox" checked onchange="toggleCake(5,this.checked)"/> Motor Control</label>
+            </div>
+          </div>
+
+          <!-- 2. Savage et al. 2021 Entrainment -->
+          <div class="card-soft">
+            <div class="xs" style="font-weight:700;color:var(--lang);">Savage et al. (2021) · Social Bonding</div>
+            <h4 style="margin:4px 0 8px;" data-key="sv_title"></h4>
+            <svg id="entrain-svg" viewBox="0 0 220 120" style="width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--border);margin-bottom:8px;"></svg>
+            <div class="tab-row no-print" style="margin:0;">
+              <button class="btn xs" id="ent-off" onclick="setEntrain(false)" data-key="ent_chaos"></button>
+              <button class="btn btn-lang active xs" id="ent-on" onclick="setEntrain(true)" data-key="ent_sync"></button>
+            </div>
+            <p class="xs muted" style="margin-top:6px;" data-key="sv_desc"></p>
+          </div>
+
+          <!-- 3. Mehr et al. 2021 Credible Signaling -->
+          <div class="card-soft">
+            <div class="xs" style="font-weight:700;color:var(--shared);">Mehr et al. (2021) · Credible Signaling</div>
+            <h4 style="margin:4px 0 8px;" data-key="mr_title"></h4>
+            <svg viewBox="0 0 220 120" style="width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--border);margin-bottom:8px;">
+              <text x="14" y="20" font-size="9" font-weight="700" fill="#5A6475">Cheap Spoken Claim</text>
+              <circle cx="30" cy="40" r="4" fill="#A0A8B5"/><circle cx="72" cy="48" r="4" fill="#A0A8B5"/><circle cx="118" cy="34" r="4" fill="#A0A8B5"/><circle cx="165" cy="52" r="4" fill="#A0A8B5"/><circle cx="195" cy="36" r="4" fill="#A0A8B5"/>
+              <text x="14" y="76" font-size="9" font-weight="700" fill="#3F4E8C">Honest Musical Signal (Synchronized)</text>
+              <line x1="20" y1="96" x2="200" y2="96" stroke="#3F4E8C" stroke-width="2" opacity="0.3"/>
+              <circle cx="35" cy="96" r="5" fill="#1D6F6D"/><circle cx="75" cy="96" r="5" fill="#1D6F6D"/><circle cx="115" cy="96" r="5" fill="#1D6F6D"/><circle cx="155" cy="96" r="5" fill="#1D6F6D"/><circle cx="195" cy="96" r="5" fill="#1D6F6D"/>
+            </svg>
+            <p class="xs muted" data-key="mr_desc"></p>
+          </div>
+        </div>
+
+        <!-- Classroom Live Poll -->
+        <div class="card-soft" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong class="small" data-key="poll_lbl"></strong>
+            <button class="btn xs no-print" onclick="resetPoll()" data-key="reset_btn"></button>
+          </div>
+          <div class="tab-row no-print" style="margin-bottom:10px;">
+            <button class="btn xs" onclick="vote('pinker')">Pinker (By-product)</button>
+            <button class="btn xs" onclick="vote('savage')">Savage (Bonding)</button>
+            <button class="btn xs" onclick="vote('mehr')">Mehr (Signaling)</button>
+          </div>
+          <div class="meter-wrap"><div class="meter-label"><span class="xs">Pinker (1997)</span><span id="vp-pinker" class="xs">0%</span></div><div class="meter-track"><div id="bp-pinker" class="meter-fill" style="width:0%;background:var(--music);"></div></div></div>
+          <div class="meter-wrap"><div class="meter-label"><span class="xs">Savage et al. (2021)</span><span id="vp-savage" class="xs">0%</span></div><div class="meter-track"><div id="bp-savage" class="meter-fill" style="width:0%;background:var(--lang);"></div></div></div>
+          <div class="meter-wrap"><div class="meter-label"><span class="xs">Mehr et al. (2021)</span><span id="vp-mehr" class="xs">0%</span></div><div class="meter-track"><div id="bp-mehr" class="meter-fill" style="width:0%;background:var(--shared);"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3: HIERARCHICAL SYNTAX & BRAIN ==================== -->
+    <section id="mod3">
+      <div class="section-head">
+        <div class="eyebrow">Module 03 · Hierarchical Syntax & Neurobiology</div>
+        <h2 data-key="m3_title"></h2>
+        <p class="muted small" data-key="m3_sub"></p>
+      </div>
+
+      <!-- Dual Recursive Tree -->
+      <div class="card" style="margin-bottom:20px;">
+        <h3 data-key="tree_title"></h3>
+        <p class="small muted" data-key="tree_sub"></p>
+        <div class="tab-row no-print" style="margin:10px 0;">
+          <button class="btn active xs" id="td-0" onclick="highlightDepth(0)">All Levels</button>
+          <button class="btn xs" id="td-1" onclick="highlightDepth(1)">Root Frame</button>
+          <button class="btn xs" id="td-2" onclick="highlightDepth(2)">Nested Clause / Phrase</button>
+          <button class="btn xs" id="td-3" onclick="highlightDepth(3)">Surface Elements</button>
+        </div>
+        <div class="grid-2">
+          <div class="viz-box">
+            <div class="xs" style="font-weight:700;color:var(--lang);margin-bottom:6px;">Language Recursion (Chomsky)</div>
+            <svg viewBox="0 0 320 175">
+              <g id="lt-1" class="tree-node" onclick="highlightDepth(1)">
+                <line x1="160" y1="24" x2="70" y2="75" stroke="#1D6F6D" stroke-width="2"/>
+                <line x1="160" y1="24" x2="250" y2="75" stroke="#1D6F6D" stroke-width="2"/>
+                <rect x="115" y="8" width="90" height="24" rx="6" fill="#1D6F6D"/>
+                <text x="160" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Sentence (S)</text>
+              </g>
+              <g id="lt-2" class="tree-node" onclick="highlightDepth(2)">
+                <line x1="160" y1="75" x2="115" y2="128" stroke="#3F4E8C" stroke-width="2"/>
+                <line x1="160" y1="75" x2="205" y2="128" stroke="#3F4E8C" stroke-width="2"/>
+                <rect x="92" y="64" width="136" height="24" rx="6" fill="#3F4E8C"/>
+                <text x="160" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">[who heard the drum]</text>
+              </g>
+              <g id="lt-3" class="tree-node" onclick="highlightDepth(3)">
+                <rect x="20" y="128" width="84" height="28" rx="6" fill="#EAF4F3" stroke="#1D6F6D"/>
+                <text x="62" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#1C2430">The singer</text>
+                <rect x="118" y="128" width="84" height="28" rx="6" fill="#EEF0F8" stroke="#3F4E8C"/>
+                <text x="160" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#1C2430">heard drum</text>
+                <rect x="216" y="128" width="84" height="28" rx="6" fill="#EAF4F3" stroke="#1D6F6D"/>
+                <text x="258" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#1C2430">smiled</text>
+              </g>
+            </svg>
+          </div>
+          <div class="viz-box">
+            <div class="xs" style="font-weight:700;color:var(--music);margin-bottom:6px;">Musical Hierarchy (Lerdahl & Jackendoff 1983 GTTM)</div>
+            <svg viewBox="0 0 320 175">
+              <g id="mt-1" class="tree-node" onclick="highlightDepth(1)">
+                <line x1="160" y1="24" x2="70" y2="75" stroke="#C86D3B" stroke-width="2"/>
+                <line x1="160" y1="24" x2="250" y2="75" stroke="#C86D3B" stroke-width="2"/>
+                <rect x="115" y="8" width="90" height="24" rx="6" fill="#C86D3B"/>
+                <text x="160" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Tonic Frame (I)</text>
+              </g>
+              <g id="mt-2" class="tree-node" onclick="highlightDepth(2)">
+                <line x1="160" y1="75" x2="115" y2="128" stroke="#3F4E8C" stroke-width="2"/>
+                <line x1="160" y1="75" x2="205" y2="128" stroke="#3F4E8C" stroke-width="2"/>
+                <rect x="92" y="64" width="136" height="24" rx="6" fill="#3F4E8C"/>
+                <text x="160" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">[Tension: IV → V]</text>
+              </g>
+              <g id="mt-3" class="tree-node" onclick="highlightDepth(3)">
+                <rect x="20" y="128" width="84" height="28" rx="6" fill="#FBF1EB" stroke="#C86D3B"/>
+                <text x="62" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#1C2430">I (Home)</text>
+                <rect x="118" y="128" width="84" height="28" rx="6" fill="#EEF0F8" stroke="#3F4E8C"/>
+                <text x="160" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#1C2430">IV — V</text>
+                <rect x="216" y="128" width="84" height="28" rx="6" fill="#FBF1EB" stroke="#C86D3B"/>
+                <text x="258" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#1C2430">I (Resolve)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brain SVG + OPERA + Table -->
+      <div class="card">
+        <div class="tab-row no-print">
+          <button class="btn active xs" id="bc-healthy" onclick="setBrainCond('healthy')" data-key="bc_h"></button>
+          <button class="btn xs" id="bc-aphasia" onclick="setBrainCond('aphasia')">Broca's Aphasia</button>
+          <button class="btn xs" id="bc-amusia" onclick="setBrainCond('amusia')">Congenital Amusia</button>
+        </div>
+        <div class="grid-asymm">
+          <div class="viz-box">
+            <svg viewBox="0 0 380 245" aria-label="Lateral brain diagram">
+              <path d="M78 168 C42 155 40 92 86 60 C124 32 212 24 274 62 C320 92 324 148 282 170 C258 184 228 176 212 186 L204 224 L170 224 L168 186 C132 186 106 178 78 168 Z" fill="#F4F1EA" stroke="#1C2430" stroke-width="2.2"/>
+              <ellipse id="bs-motor" class="brain-spot" onclick="pickSpot('motor')" cx="168" cy="76" rx="22" ry="28" fill="#CF9B3A" stroke="#1C2430" stroke-width="1.5"/>
+              <circle id="bs-broca" class="brain-spot" onclick="pickSpot('broca')" cx="114" cy="128" r="23" fill="#3F4E8C" stroke="#1C2430" stroke-width="1.5"/>
+              <ellipse id="bs-auditory" class="brain-spot" onclick="pickSpot('auditory')" cx="185" cy="138" rx="29" ry="17" fill="#1D6F6D" stroke="#1C2430" stroke-width="1.5"/>
+              <circle id="bs-wernicke" class="brain-spot" onclick="pickSpot('wernicke')" cx="246" cy="132" r="21" fill="#1D6F6D" opacity="0.88" stroke="#1C2430" stroke-width="1.5"/>
+              <circle id="bs-limbic" class="brain-spot" onclick="pickSpot('limbic')" cx="185" cy="175" r="15" fill="#C86D3B" stroke="#1C2430" stroke-width="1.5"/>
+              <text x="114" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Broca</text>
+              <text x="185" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Auditory</text>
+              <text x="246" y="136" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Wernicke</text>
+              <text x="168" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Motor</text>
+              <text x="185" y="179" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Limbic</text>
+            </svg>
+          </div>
+          <div>
+            <h3 id="bc-title"></h3>
+            <p id="bc-desc" class="small muted"></p>
+            <div id="spot-detail" class="card-soft small"></div>
+            <!-- OPERA Stepper -->
+            <div style="margin-top:14px;">
+              <div class="xs" style="font-weight:700;color:var(--shared);margin-bottom:6px;">Patel's OPERA Hypothesis (2011)</div>
+              <div id="opera-row" class="grid-5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-key="th1"></th><th style="color:var(--lang);" data-key="th2"></th><th style="color:var(--music);" data-key="th3"></th></tr></thead>
+            <tbody id="comp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4: CONTINUUM (SRI LANKA) ==================== -->
+    <section id="mod4">
+      <div class="section-head">
+        <div class="eyebrow">Module 04 · Speech–Song Continuum & Sri Lankan Traditions</div>
+        <h2 data-key="m4_title"></h2>
+        <p class="muted small" data-key="m4_sub"></p>
+      </div>
+      <div class="card">
+        <div id="cont-chips" class="grid-5 no-print" style="margin-bottom:14px;"></div>
+        <input type="range" id="cont-slider" min="0" max="100" step="1" value="50" class="lab-slider" oninput="updateContinuum(this.value)" aria-label="Speech Song Continuum"/>
+        <div class="meter-label xs" style="margin-top:6px;">
+          <span style="color:var(--lang);" data-key="c_left"></span>
+          <span id="c-pct">50%</span>
+          <span style="color:var(--music);" data-key="c_right"></span>
+        </div>
+
+        <div class="grid-asymm" style="margin-top:16px;">
+          <div class="viz-box" style="padding:10px;">
+            <canvas id="cont-canvas" width="520" height="175" style="background:#fff;border-radius:10px;"></canvas>
+          </div>
+          <div>
+            <h3 id="c-title"></h3>
+            <p id="c-desc" class="small muted"></p>
+            <div class="meter-wrap"><div class="meter-label"><span data-key="cm1"></span><span id="cm1-v"></span></div><div class="meter-track"><div id="cm1-b" class="meter-fill" style="background:var(--lang);"></div></div></div>
+            <div class="meter-wrap"><div class="meter-label"><span data-key="cm2"></span><span id="cm2-v"></span></div><div class="meter-track"><div id="cm2-b" class="meter-fill" style="background:var(--music);"></div></div></div>
+            <div class="meter-wrap"><div class="meter-label"><span data-key="cm3"></span><span id="cm3-v"></span></div><div class="meter-track"><div id="cm3-b" class="meter-fill" style="background:var(--shared);"></div></div></div>
+            <div class="meter-wrap"><div class="meter-label"><span data-key="cm4"></span><span id="cm4-v"></span></div><div class="meter-track"><div id="cm4-b" class="meter-fill" style="background:#CF9B3A;"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5: CLASSROOM ZONE & REFERENCES ==================== -->
+    <section id="mod5">
+      <div class="section-head">
+        <div class="eyebrow">Module 05 · Classroom Zone & References</div>
+        <h2 data-key="m5_title"></h2>
+      </div>
+      <div class="grid-2" id="disc-grid" style="margin-bottom:20px;"></div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <h3 data-key="quiz_h"></h3>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="quiz-score" class="legend-chip" style="padding:4px 12px;">0 / 5</span>
+            <button class="btn xs no-print" onclick="resetQuiz()" data-key="reset_btn"></button>
+          </div>
+        </div>
+        <div id="quiz-wrap" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 data-key="refs_h" style="margin-bottom:12px;"></h3>
+        <div id="refs-wrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="border-top:1px solid var(--border);padding:24px 0;text-align:center;color:var(--muted);font-size:0.78rem;">
+    <div class="container">භාෂාවේ පරිණාමය සහ සංගීතවේදය · Evolution of Language & Musicology Lab · Silent Visual Edition</div>
+  </footer>
+  <div id="toast"></div>
+
+  <script>
+    let lang = 'bi';
+    let activeEra = 0;
+    let groomMode = 'physical', groomSize = 60;
+    let isSegmented = false;
+    let entrainSync = true;
+    let poll = { pinker: 0, savage: 0, mehr: 0 };
+    let quizAns = {};
+    let contourPts = [];
+    let drawing = false;
+    let entrainPhase = 0;
+
+    function t(o) {
+      if (!o) return '';
+      if (lang === 'si') return o.si;
+      if (lang === 'en') return o.en;
+      return `${o.si} <span class="bi-en">${o.en}</span>`;
+    }
+    function tPlain(o) {
+      if (!o) return '';
+      if (lang === 'si') return o.si;
+      if (lang === 'en') return o.en;
+      return `${o.si} / ${o.en}`;
+    }
+
+    const TXT = {
+      print_btn: { si: 'මුද්‍රණය', en: 'Print Handout' },
+      nav1: { si: 'කාලරේඛාව', en: 'Timeline & Anatomy' },
+      nav2: { si: 'න්‍යාය විද්‍යාගාරය', en: 'Theory Lab' },
+      nav3: { si: 'ව්‍යාකරණ සහ මොළය', en: 'Syntax & Brain' },
+      nav4: { si: 'කථන-ගායන පරාසය', en: 'Continuum' },
+      nav5: { si: 'පන්තිකාමරය', en: 'Classroom' },
+      hero_title: { si: 'භාෂාවේ පරිණාමය සහ සංගීතවේදය', en: 'Evolution of Language & Musicology' },
+      hero_desc: { si: 'සරල දෘශ්‍ය නීති සහ අන්තර්ක්‍රියාකාරී රූපසටහන් මගින් පරිණාමීය සංගීතවේදයේ දියුණුම න්‍යායන් පහසුවෙන් අවබෝධ කර ගන්න. මෙම සංස්කරණය සම්පූර්ණයෙන්ම ශබ්ද රහිත (Silent Visual Mode) දේශන අත්පත්‍රිකාවකි.', en: 'Understand cutting-edge theories of evolutionary musicology through clean, silent visual simulations and layered bilingual insights.' },
+      leg_lang: { si: 'භාෂාව / අර්ථ ප්‍රකාශනය', en: 'Language / Referential' },
+      leg_music: { si: 'සංගීතය / හැඟීම් හා රිද්මය', en: 'Music / Emotive & Meter' },
+      leg_shared: { si: 'පොදු ස්නායුක / ව්‍යුහාත්මක කලාප', en: 'Shared Neural / Syntax' },
+      m1_title: { si: '1. පරිණාමීය කාලරේඛාව සහ කථන ව්‍යුහය', en: '1. Evolutionary Timeline & Vocal Tract Anatomy' },
+      m1_sub: { si: 'එක් එක් යුගය තෝරා ප්‍රධාන සාධක සහ ස්වරාලයේ පරිණාමීය වෙනස්කම් නිරීක්ෂණය කරන්න.', en: 'Click any era to inspect evolutionary evidence and morph the vocal tract diagram below.' },
+      evidence_lbl: { si: 'ප්‍රධාන සාධක:', en: 'Key Evidence:' },
+      deep_lbl: { si: 'ගැඹුරු න්‍යාය / Deep Theory', en: 'Deep Theory Insight' },
+      larynx_title: { si: 'ස්වරාලය පහත බැසීම (Descended Larynx Trade-off)', en: 'Descended Larynx & Vocal Tract Trade-off' },
+      larynx_sub: { si: 'වැඩි ස්වර පරාසයක් ලැබීමේ වාසිය සමඟ ආහාර හිරවීමේ අවදානම වැඩිවීමේ පරිණාමීය සීමාව.', en: 'Lowering the larynx expands the vowel triangle (i/a/u) at the evolutionary cost of choking risk.' },
+      larynx_left: { si: 'ප්‍රයිමේට් / ළදරු', en: 'Primate / Infant' },
+      larynx_right: { si: 'නූතන වැඩිහිටියා', en: 'Adult Human' },
+      bar_vowel: { si: 'ශබ්ද හා ස්වර නම්‍යශීලීභාවය (Vowel Flexibility)', en: 'Vowel Flexibility' },
+      bar_choke: { si: 'ආහාර හිරවීමේ අවදානම (Choking Risk)', en: 'Choking Risk Trade-off' },
+      larynx_deep: { si: 'Fitch (2010) පෙන්වා දෙන පරිදි, ස්වරාලය පහත බැසීම මිනිසාට පමණක් සීමා වූවක් නොව, ශරීරය විශාල ලෙස දැක්වීමේ (size exaggeration) ලක්ෂණයක් ලෙස ද ආරම්භ වන්නට ඇත.', en: 'As Fitch (2010) notes, dynamic laryngeal lowering also occurs in some mammals to exaggerate body size during vocal displays.' },
+      m2_title: { si: '2. දියුණු න්‍යාය සිමියුලේෂන් විද්‍යාගාරය', en: '2. Advanced Theory Simulation Lab' },
+      m2_sub: { si: 'ශබ්ද රහිත, දෘශ්‍ය සජීවීකරණ 4 ක් හරහා ප්‍රධාන පරිණාමීය න්‍යායන් අත්විඳින්න.', en: 'Explore four silent visual simulations explaining core debates in evolutionary musicology.' },
+      tab_a: { si: 'A. Musilanguage', en: 'A. Musilanguage' },
+      tab_b: { si: 'B. Hmmmmmm & Motherese', en: 'B. Hmmmmmm & Motherese' },
+      tab_c: { si: 'C. Vocal Grooming', en: 'C. Vocal Grooming' },
+      tab_d: { si: 'D. Adaptation Debate', en: 'D. Adaptation Debate' },
+      la_title: { si: 'Musilanguage & Prosodic Protolanguage', en: 'Musilanguage & Prosodic Protolanguage' },
+      la_big: { si: 'එකම මූලික ශබ්ද ධාරාවකින් භාෂාව (සංකේතාත්මක වචන) සහ සංගීතය (ස්වර හා තාලය) වෙන් වූ ආකාරය ස්ලයිඩරයෙන් බලන්න.', en: 'Slide through evolutionary time to see one ancestral stream split into symbolic language and quantized music.' },
+      la_sl_l: { si: 'පොදු මූලය (Ancestral Unity)', en: 'Ancestral Unity' },
+      la_sl_r: { si: 'ද්විත්ව බෙදීම (Dual Divergence)', en: 'Dual Divergence' },
+      la_deep: { si: 'Darwin (1871) ලිංගික ආකර්ෂණයද, Brown (2000) පොදු Musilanguage මූලයද, Fitch (2010) සංගීතමය ව්‍යුහය මුලින් බිහි වී පසුව වචන එකතු වූ බවද (Prosodic Protolanguage) පෙන්වා දෙයි.', en: 'Darwin (1871) emphasized display, Brown (2000) proposed a joint Musilanguage precursor, and Fitch (2010) argues musical prosody preceded referential words.' },
+      lb_title: { si: 'Hmmmmmm & Motherese ස්වර රේඛා මැදිරිය', en: 'Hmmmmmm & Motherese Pitch-Contour Studio' },
+      lb_big: { si: 'කැන්වසය මත ස්වර රේඛාවක් අඳින්න හෝ උදාහරණයක් තෝරන්න.', en: 'Draw a smooth pitch contour on the canvas or choose a preset below.' },
+      p_lull: { si: 'නැළවිලි', en: 'Lullaby' }, p_alert: { si: 'අනතුරු ඇඟවීම', en: 'Alert' }, p_play: { si: 'ප්‍රීතිමත්', en: 'Playful' }, p_cmd: { si: 'විධානය', en: 'Command' },
+      seg_btn_cont: { si: 'අඛණ්ඩ රේඛාව (Hmmmmmm)', en: 'Continuous (Hmmmmmm)' },
+      seg_btn_seg: { si: 'කැබලි කළ වචන (Words)', en: 'Segmented Tokens' },
+      clear_btn: { si: 'මකන්න', en: 'Clear' },
+      cm_range: { si: 'තාරතා පරාසය:', en: 'Pitch Range:' },
+      cm_smooth: { si: 'සුමට බව:', en: 'Smoothness:' },
+      cm_slope: { si: 'දිශාව:', en: 'Slope:' },
+      lb_deep: { si: 'Mithen (2005) අනුව නියැන්ඩර්තාල් සන්නිවේදනය සමස්ත (Holistic) විය. Homo sapiens එම අඛණ්ඩ ස්වර රේඛා වචනවලට කඩා ව්‍යාකරණ බිහි කළහ.', en: 'Segmented toggle visually shows how compositional language carved discrete phoneme blocks out of continuous emotional contours.' },
+      lc_title: { si: 'Vocal Grooming සහ කණ්ඩායම් සීමාව (Dunbar 1996)', en: 'Vocal Grooming & Group Size Threshold' },
+      lc_big: { si: 'කණ්ඩායම 150 දක්වා විශාල වන විට, අතින් ස්පර්ශ කිරීම වෙනුවට සාමූහික ගායනය අත්‍යවශ්‍ය වූ ආකාරය.', en: 'Compare 1-to-1 physical grooming against simultaneous vocal chorusing as group size approaches Dunbar’s ~150.' },
+      gm_phys: { si: 'අතින් ස්පර්ශ කිරීම (1-on-1)', en: 'Physical Grooming' },
+      gm_voc: { si: 'සාමූහික ගායනය (1-to-Many)', en: 'Vocal Chorusing' },
+      gm_size: { si: 'කණ්ඩායම් ප්‍රමාණය', en: 'Group Size' },
+      gm_time: { si: 'දිනකට වැයවන කාලය', en: 'Daily Time Needed' },
+      gm_bond: { si: 'සමාජ බැඳීම (Endorphin Bonding)', en: 'Social Bonding' },
+      lc_deep: { si: 'එකිනෙකා ස්පර්ශ කිරීමට දවසින් 40% කට වඩා වැයවන විට කණ්ඩායම් බිඳ වැටේ. සාමූහික ගායනයෙන් බොහෝ දෙනා එකවර බැඳේ.', en: 'Beyond ~150 individuals, tactile grooming exceeds feasible daily time budgets; communal vocalization broadcasts bonding cues simultaneously.' },
+      ld_title: { si: 'මහා අනුවර්තන විවාදය (The Great Adaptation Debate)', en: 'The Great Adaptation Debate' },
+      ld_big: { si: 'සංගීතය හුදු අතුරුඵලයක්ද (Pinker), සමාජ බැඳීමේ පද්ධතියක්ද (Savage), නැතහොත් විශ්වාසනීය සංඥාවක්ද (Mehr)?', en: 'Compare the three leading contemporary frameworks side by side.' },
+      pk_title: { si: 'Auditory Cheesecake (සංගීත ස්ථර ඉවත් කරන්න)', en: 'Auditory Cheesecake (Toggle Layers)' },
+      sv_title: { si: 'රිද්ම සමමුහුර්තකරණය (Entrainment)', en: 'Rhythmic Entrainment' },
+      ent_chaos: { si: 'අවිධිමත්', en: 'Uncoordinated' }, ent_sync: { si: 'සමමුහුර්ත', en: 'Entrained Pulse' },
+      sv_desc: { si: 'එකම තාලයකට චලනය වීමෙන් කණ්ඩායම් එකමුතුව ශක්තිමත් වේ.', en: 'Shared beat alignment reduces prediction error and strengthens social bonding.' },
+      mr_title: { si: 'විශ්වාසනීය සංඥා (Honest Signals)', en: 'Honest Musical Signals' },
+      mr_desc: { si: 'නිවැරදි තාලය හා ස්වරය අනුකරණය කිරීමට අපහසු බැවින් කණ්ඩායම් ශක්තිය හා මාපිය අවධානය සත්‍ය ලෙස පෙන්වයි.', en: 'High-precision synchrony credibly signals coalition strength or parental attention.' },
+      poll_lbl: { si: 'පන්තිකාමර ඡන්ද විමසීම', en: 'Live Classroom Poll' },
+      reset_btn: { si: 'යළි සකසන්න', en: 'Reset' },
+      m3_title: { si: '3. ව්‍යුහ ව්‍යාකරණ සහ ස්නායුක විද්‍යාව', en: '3. Hierarchical Syntax & Neurobiology' },
+      m3_sub: { si: 'භාෂාව සහ සංගීතය දෙකම ගැඹුරු ධුරාවලි ව්‍යුහයන් (recursion) සහ පොදු මොළයේ කලාප භාවිතා කරයි.', en: 'Both faculties rely on nested hierarchical trees and overlapping neural resources.' },
+      tree_title: { si: 'ද්විත්ව ධුරාවලි ව්‍යුහය (Recursive Parse Trees)', en: 'Dual Recursive Parse Trees' },
+      tree_sub: { si: 'පහත බොත්තම් හෝ රූපසටහන් මත ක්ලික් කර සමාන ගැඹුරු මට්ටම් දෙකම එකවර ඉස්මතු කරන්න.', en: 'Click any depth button or node to highlight matching hierarchical levels in both trees.' },
+      bc_h: { si: 'සාමාන්‍ය මොළය', en: 'Healthy Dual Processing' },
+      th1: { si: 'ලක්ෂණය', en: 'Feature' }, th2: { si: 'භාෂාව (Language)', en: 'Language' }, th3: { si: 'සංගීතය (Music)', en: 'Music' },
+      m4_title: { si: '4. කථන–ගායන පරාසය සහ ශ්‍රී ලාංකේය සම්ප්‍රදාය', en: '4. Speech–Song Continuum & Sri Lankan Traditions' },
+      m4_sub: { si: 'සාමාන්‍ය කථනයේ සිට රාග ආලාපය දක්වා ස්ලයිඩරය ගෙන යමින් තරංගයේ වෙනස බලන්න.', en: 'Drag along the continuum to watch pitch contour, staff quantization, and beat markers morph visually.' },
+      c_left: { si: '0% සාමාන්‍ය කථනය', en: '0% Pure Speech' }, c_right: { si: '100% ශුද්ධ සංගීතය', en: '100% Pure Music' },
+      cm1: { si: 'අර්ථ ප්‍රකාශනය (Referential)', en: 'Referential Meaning' },
+      cm2: { si: 'හැඟීම් ප්‍රකාශනය (Emotive)', en: 'Emotive Expression' },
+      cm3: { si: 'ස්වර නිශ්චිතතාව (Pitch Discreteness)', en: 'Pitch Discreteness' },
+      cm4: { si: 'තාල සමමුහුර්තකරණය (Entrainment)', en: 'Rhythmic Entrainment' },
+      m5_title: { si: '5. පන්තිකාමරය සහ මූලාශ්‍ර', en: '5. Classroom Interactive Zone & References' },
+      quiz_h: { si: 'කෙටි සංකල්ප පරීක්ෂාව (5 MCQs)', en: '5-Question Conceptual Quiz' },
+      refs_h: { si: 'ප්‍රධාන පරිශීලන මූලාශ්‍ර (APA)', en: 'Suggested Further Reading (APA)' }
+    };
+
+    const ERAS = [
+      { short: { si: 'ප්‍රයිමේට්', en: 'Primates' }, time: 'Millions of years ago', title: { si: 'ආදි ප්‍රයිමේට් අවධිය', en: 'Primate Precursors' }, big: { si: 'අනතුරු ඇඟවීම් සහ හැඟීම් ප්‍රකාශ කිරීමට තාරතාව හා තීව්‍රතාව භාවිතා විය.', en: 'Alarm calls and affective vocal contours using pitch and intensity.' }, ev: { si: 'වචන නොමැති හැඟීම්බර ශබ්ද සන්නිවේදනය.', en: 'Affective signaling without lexical syntax.' }, deep: { si: 'විද්වතුන්ට අනුව මෙය සංගීතමය ප්‍රාග්-භාෂාවේ මූලික ජෛව පදනමයි.', en: 'Biological precursor to emotional prosody in both speech and song.' }, svg: `<svg viewBox="0 0 180 120"><circle cx="70" cy="60" r="28" fill="#C86D3B" opacity="0.16"/><circle cx="70" cy="60" r="14" fill="#1C2430"/><path d="M92 46 Q112 60 92 74 M104 36 Q132 60 104 84" fill="none" stroke="#C86D3B" stroke-width="3" stroke-linecap="round"/></svg>` },
+      { short: { si: 'H. erectus', en: 'H. erectus' }, time: '~1.8 – 1.5 Ma', title: { si: 'Homo erectus — දෙපයින් ඇවිදීම', en: 'Homo erectus — Bipedalism & Breath' }, big: { si: 'දෙපයින් ඇවිදීම නිසා පෙනහළු හා හුස්ම පාලනය දියුණු වී රිද්මයානුකූල ශබ්ද බිහි විය.', en: 'Bipedalism freed the ribcage, enabling steady rhythmic breathing and longer vocalizations.' }, ev: { si: 'රිද්මයානුකූල චලනය හා දිගු ස්වර පැවැත්වීම.', en: 'Sustained respiratory control supporting rhythmic entrainment.' }, deep: { si: 'පාදයේ රිද්මයානුකූල ගමන සහ හඬේ පාලනය එකට පරිණාමය විය.', en: 'Locomotor rhythm likely scaffolded early group rhythmic vocalization.' }, svg: `<svg viewBox="0 0 180 120"><circle cx="90" cy="24" r="10" fill="#1C2430"/><path d="M90 34 V72 L72 104 M90 72 L108 104 M90 48 L70 66 M90 48 L110 66" stroke="#1C2430" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="90" cy="52" rx="10" ry="12" fill="#1D6F6D" opacity="0.85"/></svg>` },
+      { short: { si: 'නියැන්ඩර්තාල්', en: 'Neanderthals' }, time: '~500 – 40 ka', title: { si: 'Homo heidelbergensis & නියැන්ඩර්තාල්', en: 'Neanderthals — Hmmmmmm Era' }, big: { si: 'Mithen ගේ "Hmmmmmm" සමස්ත සංගීතමය සන්නිවේදනය පැවති යුගය.', en: 'Hyoid bone & vocal control supporting holistic musical vocalizations.' }, ev: { si: 'හයොයිඩ් අස්ථි ව්‍යුහයේ වෙනස්කම්.', en: 'Kebara hyoid bone fossil evidence.' }, deep: { si: 'වචනවලට නොබෙදුණු සම්පූර්ණ හැඟීම් ප්‍රකාශන රටා.', en: 'Holistic, multi-modal, manipulative, musical, mimetic.' }, svg: `<svg viewBox="0 0 180 120"><path d="M55 60 Q75 30 95 60 T135 60" fill="none" stroke="#3F4E8C" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="60" r="6" fill="#C86D3B"/><circle cx="135" cy="60" r="6" fill="#1D6F6D"/></svg>` },
+      { short: { si: 'H. sapiens', en: 'H. sapiens' }, time: '~300 – 100 ka', title: { si: 'Homo sapiens — සංකේතාත්මක භාෂාව', en: 'Homo sapiens — Compositional Syntax' }, big: { si: 'ස්වරාලය පහත බැසීමෙන් පුළුල් ස්වර පරාසයක් සහ ව්‍යාකරණමය භාෂාව බිහි විය.', en: 'Descended larynx, vowel-space expansion, and symbolic compositional grammar.' }, ev: { si: 'වියුක්ත සංකේත සහ ව්‍යාකරණ වර්ධනය.', en: 'Hierarchical recursion & symbolic reference.' }, deep: { si: 'මෙමගින් භාෂාව සහ සංගීතය වෙනම විශේෂීකරණය විය.', en: 'Split between referential linguistic grammar and musical syntax.' }, svg: `<svg viewBox="0 0 180 120"><rect x="30" y="38" width="32" height="32" rx="6" fill="#1D6F6D"/><rect x="74" y="38" width="32" height="32" rx="6" fill="#3F4E8C"/><rect x="118" y="38" width="32" height="32" rx="6" fill="#C86D3B"/><text x="46" y="59" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">S</text><text x="90" y="59" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">V</text><text x="134" y="59" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">O</text></svg>` },
+      { short: { si: 'අස්ථි නළාව', en: 'Bone Flute' }, time: '~40 – 35 ka', title: { si: 'Hohle Fels පුරාවිද්‍යාත්මක අස්ථි නළාව', en: 'Hohle Fels & Paleolithic Culture' }, big: { si: 'සංවිධානාත්මක ස්වර පරිමාණයන් සහ චාරිත්‍ර ගායනා තිබූ බවට භෞතික සාධක.', en: 'Archaeological bone flutes confirming structured pentatonic-like music & ritual.' }, ev: { si: 'ජර්මනියේ හෝල් ෆෙල්ස් ගුහාවෙන් හමුවූ කුරුලු අස්ථි නළාව.', en: 'Vulture-bone flute artifacts (~40,000 BP).' }, deep: { si: 'මිනිසා සංගීතමය ව්‍යුහයන් භාණ්ඩ තුළට පරිවර්තනය කළ ආරම්භය.', en: 'Material proof of organized pitch perception and communal culture.' }, svg: `<svg viewBox="0 0 180 120"><rect x="16" y="46" width="148" height="28" rx="14" fill="#F2E6CE" stroke="#8C6239" stroke-width="2"/><circle cx="52" cy="60" r="5" fill="#1C2430"/><circle cx="76" cy="60" r="5" fill="#1C2430"/><circle cx="100" cy="60" r="5" fill="#1C2430"/><circle cx="124" cy="60" r="5" fill="#1C2430"/></svg>` }
+    ];
+
+    function renderEras() {
+      document.getElementById('timeline-btns').innerHTML = ERAS.map((e, i) => `
+        <button class="btn ${i === activeEra ? 'active' : ''}" onclick="activeEra=${i};renderEras();" style="padding:8px 10px;">
+          <div class="xs" style="opacity:0.7;">0${i+1}</div><div class="small">${tPlain(e.short)}</div>
+        </button>`).join('');
+      const e = ERAS[activeEra];
+      document.getElementById('era-svg').innerHTML = e.svg;
+      document.getElementById('era-time').textContent = e.time;
+      document.getElementById('era-title').innerHTML = t(e.title);
+      document.getElementById('era-big').innerHTML = t(e.big);
+      document.getElementById('era-ev').innerHTML = t(e.ev);
+      document.getElementById('era-deep').innerHTML = t(e.deep);
+    }
+
+    function updateLarynx(v) {
+      const n = Number(v) / 100;
+      document.getElementById('larynx-pct').textContent = v + '%';
+      document.getElementById('larynx-group').setAttribute('transform', `translate(0, ${n * 34})`);
+      document.getElementById('pharynx-tube').setAttribute('height', 22 + n * 34);
+      const tri = `${22 - n*12},${22 - n*6} ${44 + n*12},${24 - n*6} ${33},${38 + n*14}`;
+      document.getElementById('vowel-tri').setAttribute('points', tri);
+      const vw = Math.round(25 + n * 70), ch = Math.round(15 + n * 75);
+      document.getElementById('vowel-val').textContent = vw + '%';
+      document.getElementById('vowel-bar').style.width = vw + '%';
+      document.getElementById('choke-val').textContent = ch + '%';
+      document.getElementById('choke-bar').style.width = ch + '%';
+    }
+
+    function switchLab(k) {
+      ['a','b','c','d'].forEach(id => {
+        document.getElementById('lab-' + id).classList.toggle('hidden', id !== k);
+        document.getElementById('ltab-' + id).classList.toggle('active', id === k);
+      });
+    }
+
+    function updateMusilanguage(v) {
+      const n = Number(v) / 100;
+      document.getElementById('la-pct').textContent = v + '%';
+      const sep = 10 + n * 48;
+      document.getElementById('stream-lang').setAttribute('d', `M240 110 C310 110 340 ${110-sep} 430 ${110-sep} L650 ${110-sep}`);
+      document.getElementById('stream-music').setAttribute('d', `M240 110 C310 110 340 ${110+sep} 430 ${110+sep} L650 ${110+sep}`);
+      let lb = '', mn = '';
+      if (n > 0.25) {
+        const syms = ['Bird', 'Tree', 'River', 'Call'];
+        syms.forEach((s, i) => {
+          lb += `<rect x="${440 + i*52}" y="${110-sep-12}" width="44" height="24" rx="5" fill="#1D6F6D" opacity="${Math.min(1,n*1.3)}"/><text x="${462+i*52}" y="${110-sep+4}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${s}</text>`;
+        });
+      }
+      if (n > 0.2) {
+        [0,-12,6,-6,0].forEach((dy, i) => {
+          mn += `<circle cx="${455 + i*44}" cy="${110+sep+dy}" r="7" fill="#C86D3B" opacity="${Math.min(1,n*1.3)}"/>`;
+        });
+      }
+      document.getElementById('lang-blocks').innerHTML = lb;
+      document.getElementById('music-notes').innerHTML = mn;
+    }
+
+    // Canvas Pitch Contour Studio (Silent)
+    function initCanvas() {
+      const c = document.getElementById('contour-canvas');
+      const pt = e => {
+        const r = c.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: ((cx - r.left)/r.width)*c.width, y: ((cy - r.top)/r.height)*c.height };
+      };
+      c.addEventListener('mousedown', e => { drawing = true; contourPts = [pt(e)]; renderContour(); });
+      c.addEventListener('mousemove', e => { if (!drawing) return; contourPts.push(pt(e)); renderContour(); });
+      window.addEventListener('mouseup', () => drawing = false);
+      c.addEventListener('touchstart', e => { drawing = true; contourPts = [pt(e)]; renderContour(); }, {passive:false});
+      c.addEventListener('touchmove', e => { if (!drawing) return; e.preventDefault(); contourPts.push(pt(e)); renderContour(); }, {passive:false});
+      window.addEventListener('touchend', () => drawing = false);
+    }
+
+    function drawPreset(type) {
+      contourPts = [];
+      for (let i = 0; i <= 36; i++) {
+        const x = 24 + (i/36)*712;
+        let y = 110;
+        if (type === 'lullaby') y = 92 + Math.sin(i*0.35)*38 + i*1.1;
+        if (type === 'alert') y = i % 6 < 2 ? 36 : 168;
+        if (type === 'playful') y = 158 - Math.abs(Math.sin(i*0.38))*108;
+        if (type === 'command') y = 48 + i*3.4;
+        contourPts.push({ x, y: Math.max(18, Math.min(202, y)) });
+      }
+      renderContour();
+    }
+    function clearCanvas() { contourPts = []; renderContour(); }
+    function toggleSegmented() {
+      isSegmented = !isSegmented;
+      const b = document.getElementById('seg-toggle');
+      b.innerHTML = tPlain(isSegmented ? TXT.seg_btn_seg : TXT.seg_btn_cont);
+      renderContour();
+    }
+    function renderContour() {
+      const c = document.getElementById('contour-canvas');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      // Staff lines
+      ctx.strokeStyle = '#E5E0D5'; ctx.lineWidth = 1;
+      [44, 88, 132, 176].forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); });
+      if (contourPts.length < 2) return;
+      if (!isSegmented) {
+        ctx.strokeStyle = '#C86D3B'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        contourPts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.stroke();
+      } else {
+        const chunks = 8;
+        const step = Math.max(1, Math.floor(contourPts.length / chunks));
+        for (let i = 0; i < contourPts.length; i += step) {
+          const sl = contourPts.slice(i, i + step);
+          const avgY = sl.reduce((a,b)=>a+b.y,0)/sl.length;
+          const x0 = sl[0].x, w = Math.max(24, (sl[sl.length-1].x - x0) - 6);
+          ctx.fillStyle = '#EAF4F3'; ctx.strokeStyle = '#1D6F6D'; ctx.lineWidth = 2;
+          ctx.fillRect(x0, avgY-14, w, 28); ctx.strokeRect(x0, avgY-14, w, 28);
+        }
+      }
+      // Compute live metrics
+      const ys = contourPts.map(p=>p.y);
+      const range = Math.round(((Math.max(...ys)-Math.min(...ys))/180)*100);
+      let jumps = 0; for (let i=1;i<ys.length;i++) jumps += Math.abs(ys[i]-ys[i-1]);
+      const smooth = Math.max(0, Math.min(100, Math.round(100 - (jumps/(ys.length*14))*100)));
+      const slope = ys[ys.length-1] < ys[0] - 12 ? 'Rising ↑' : ys[ys.length-1] > ys[0] + 12 ? 'Falling ↓' : 'Balanced →';
+      document.getElementById('cm-range-v').textContent = range + '%';
+      document.getElementById('cm-smooth-v').textContent = smooth + '%';
+      document.getElementById('cm-slope-v').textContent = slope;
+      const traits = ['Holistic','Multi-modal','Manipulative','Musical','Mimetic','Memory/Movement'];
+      document.getElementById('hmm-traits').innerHTML = traits.map((tr,i) => {
+        const active = (i===0 && !isSegmented) || (i===3 && range>25) || (i===2 && smooth<70) || i===1 || i===4 || i===5;
+        return `<span class="legend-chip" style="opacity:${active?1:0.35};border-color:${active?'var(--shared)':'var(--border)'};">${tr}</span>`;
+      }).join('');
+    }
+
+    // Grooming
+    function setGroomMode(m) {
+      groomMode = m;
+      document.getElementById('gm-phys').classList.toggle('active', m==='physical');
+      document.getElementById('gm-voc').classList.toggle('active', m==='vocal');
+      renderGroom();
+    }
+    function setGroomSize(v) { groomSize = Number(v); document.getElementById('gm-size-v').textContent = v; renderGroom(); }
+    function renderGroom() {
+      const n = Math.min(22, Math.max(6, Math.round(groomSize/9)+4));
+      let s = '';
+      if (groomMode === 'vocal') s += `<circle cx="160" cy="130" r="35" fill="none" stroke="#1D6F6D" stroke-width="2" class="pulse-ring"/><circle cx="160" cy="130" r="68" fill="none" stroke="#3F4E8C" stroke-width="2" class="pulse-ring" style="animation-delay:.6s"/>`;
+      s += `<circle cx="160" cy="130" r="14" fill="#C86D3B"/>`;
+      for (let i=0;i<n;i++) {
+        const a = (i/n)*Math.PI*2, x = 160+Math.cos(a)*92, y = 130+Math.sin(a)*92;
+        if (groomMode === 'physical' && i%2===0 && i+1<n) {
+          const a2 = ((i+1)/n)*Math.PI*2;
+          s += `<line x1="${x}" y1="${y}" x2="${160+Math.cos(a2)*92}" y2="${130+Math.sin(a2)*92}" stroke="#C86D3B" stroke-width="2" stroke-dasharray="3 3"/>`;
+        }
+        s += `<circle cx="${x}" cy="${y}" r="7.5" fill="${groomMode==='vocal'?'#1D6F6D':'#1C2430'}" stroke="#fff" stroke-width="2"/>`;
+      }
+      document.getElementById('groom-svg').innerHTML = s;
+      const tp = groomMode==='physical' ? Math.min(100, Math.round(groomSize*0.56)) : Math.min(24, Math.round(8+groomSize*0.07));
+      const bp = groomMode==='vocal' ? Math.min(98, 62+Math.round((groomSize/200)*34)) : Math.max(12, Math.round(70-groomSize*0.3));
+      document.getElementById('gm-time-v').textContent = tp+'%';
+      document.getElementById('gm-time-b').style.width = tp+'%';
+      document.getElementById('gm-bond-v').textContent = bp+'%';
+      document.getElementById('gm-bond-b').style.width = bp+'%';
+    }
+
+    // Cake & Entrainment & Poll
+    function toggleCake(id, on) { document.getElementById('ck-'+id).style.opacity = on ? 1 : 0.08; }
+    function setEntrain(sync) {
+      entrainSync = sync;
+      document.getElementById('ent-on').classList.toggle('active', sync);
+      document.getElementById('ent-off').classList.toggle('active', !sync);
+    }
+    function tickEntrain() {
+      entrainPhase += 0.08;
+      const svg = document.getElementById('entrain-svg');
+      if (!svg) return;
+      let s = '';
+      const pts = [];
+      for (let i=0;i<10;i++) {
+        const bx = 26 + (i%5)*42, by = i<5 ? 42 : 84;
+        const dx = entrainSync ? Math.sin(entrainPhase)*10 : Math.sin(entrainPhase*(1+i*0.37)+i)*12;
+        pts.push({x:bx+dx, y:by});
+      }
+      if (entrainSync) {
+        for (let i=0;i<pts.length-1;i++) if (i!==4) s += `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[i+1].x}" y2="${pts[i+1].y}" stroke="#1D6F6D" stroke-width="1.5" opacity="0.45"/>`;
+      }
+      pts.forEach(p => s += `<circle cx="${p.x}" cy="${p.y}" r="7" fill="${entrainSync?'#1D6F6D':'#A0A8B5'}"/>`);
+      svg.innerHTML = s;
+      requestAnimationFrame(tickEntrain);
+    }
+    function vote(k) { poll[k]++; renderPoll(); }
+    function resetPoll() { poll = {pinker:0,savage:0,mehr:0}; renderPoll(); }
+    function renderPoll() {
+      const tot = poll.pinker+poll.savage+poll.mehr || 1;
+      ['pinker','savage','mehr'].forEach(k => {
+        const p = Math.round((poll[k]/tot)*100);
+        document.getElementById('vp-'+k).textContent = `${p}% (${poll[k]})`;
+        document.getElementById('bp-'+k).style.width = p+'%';
+      });
+    }
+
+    // Trees
+    function highlightDepth(d) {
+      [0,1,2,3].forEach(i => document.getElementById('td-'+i).classList.toggle('active', i===d));
+      [1,2,3].forEach(i => {
+        const op = d===0 || d===i ? 1 : 0.2;
+        document.getElementById('lt-'+i).style.opacity = op;
+        document.getElementById('mt-'+i).style.opacity = op;
+      });
+    }
+
+    // Brain & OPERA
+    const BCONDS = {
+      healthy: { title: {si:'සාමාන්‍ය ද්විත්ව සැකසුම',en:'Healthy Dual Processing'}, desc: {si:'Broca කලාපය භාෂා ව්‍යාකරණ හා සංගීතමය ව්‍යුහය යන දෙකම සැකසීමට පොදුවේ දායක වේ (SSIRH).',en:'Language and music share Broca’s syntactic integration resources (Patel 2008).'}, op:{broca:1,wernicke:.95,auditory:1,motor:.95,limbic:.95} },
+      aphasia: { title: {si:"Broca's Aphasia",en:"Broca's Aphasia"}, desc: {si:'කථනය අඩාල වුවද ගීත ගායනා කිරීමේ හැකියාව බොහෝ විට සුරැකේ.',en:'Verbal production is disrupted while melodic singing pathways often remain intact.'}, op:{broca:.2,wernicke:.85,auditory:1,motor:1,limbic:1} },
+      amusia: { title: {si:'Congenital Amusia',en:'Congenital Amusia'}, desc: {si:'සාමාන්‍ය කථනය හොඳින් සිදු වුවද සියුම් ස්වර වෙනස්කම් හඳුනාගත නොහැක.',en:'Spoken grammar stays intact while fine-pitch processing is impaired.'}, op:{broca:.9,wernicke:.95,auditory:.2,motor:.6,limbic:.5} }
+    };
+    const SPOTS = {
+      broca: {si:"Broca's Area — භාෂා හා සංගීත ව්‍යුහය සම්බන්ධ කරන පොදු මධ්‍යස්ථානය.",en:"Shared syntactic integration hub for both language & music (SSIRH)."},
+      wernicke: {si:"Wernicke's Area — වචනවල අර්ථය අවබෝධ කර ගැනීම.",en:"Semantic comprehension of spoken and written language."},
+      auditory: {si:"Auditory Cortex — තාරතාව, ශබ්ද රසය හා ශබ්ද අණු විශ්ලේෂණය.",en:"Processing pitch, timbre, and linguistic phonemes."},
+      motor: {si:"Premotor & Cerebellum — රිද්මය සහ චලන සමමුහුර්තකරණය.",en:"Motor timing and rhythmic beat entrainment."},
+      limbic: {si:"Limbic System — හැඟීම් ප්‍රතිචාරය සහ සමාජ බැඳීම.",en:"Emotional pleasure, dopamine reward, and bonding."}
+    };
+    function setBrainCond(c) {
+      ['healthy','aphasia','amusia'].forEach(k=>document.getElementById('bc-'+k).classList.toggle('active',k===c));
+      document.getElementById('bc-title').innerHTML = t(BCONDS[c].title);
+      document.getElementById('bc-desc').innerHTML = t(BCONDS[c].desc);
+      Object.entries(BCONDS[c].op).forEach(([k,v])=>document.getElementById('bs-'+k).style.opacity=v);
+    }
+    function pickSpot(k) { document.getElementById('spot-detail').innerHTML = t(SPOTS[k]); }
+    function renderOpera() {
+      const items = [['O','Overlap'],['P','Precision'],['E','Emotion'],['R','Repetition'],['A','Attention']];
+      document.getElementById('opera-row').innerHTML = items.map(([l,w])=>`<div class="card-soft" style="padding:8px;text-align:center;"><div style="font-weight:700;color:var(--shared);">${l}</div><div class="xs muted">${w}</div></div>`).join('');
+    }
+    const COMP = [
+      [{si:'මූලික ඒකක',en:'Basic Units'},{si:'ශබ්ද අණු (Phonemes)',en:'Phonemes & words'},{si:'ස්වර (Notes / Intervals)',en:'Pitches & intervals'}],
+      [{si:'අර්ථය',en:'Semantics'},{si:'නිශ්චිත වස්තුමය අර්ථය',en:'Referential meaning'},{si:'හැඟීම්බර / රස අර්ථය',en:'Emotive / Rasa meaning'}],
+      [{si:'ව්‍යුහය',en:'Syntax'},{si:'වාක්‍ය වින්‍යාසය (Grammar)',en:'Linguistic grammar'},{si:'රාග / සුසංයෝග නීති',en:'Harmony / Raga syntax'}],
+      [{si:'කාලය',en:'Timing'},{si:'කථන රිද්මය (Prosody)',en:'Flexible prosody'},{si:'ක්‍රමවත් තාලය (Meter)',en:'Isometric meter'}]
+    ];
+    function renderComp() {
+      document.getElementById('comp-tbody').innerHTML = COMP.map(r=>`<tr><td><strong>${t(r[0])}</strong></td><td>${t(r[1])}</td><td>${t(r[2])}</td></tr>`).join('');
+    }
+
+    // Continuum
+    const CONT = [
+      {pct:0, short:{si:'කථනය',en:'Speech'}, title:{si:'සාමාන්‍ය කථනය (Spoken Prose)',en:'Spoken Prose'}, desc:{si:'නිශ්චිත අර්ථය ප්‍රමුඛ වේ; අනියත රිද්මය.',en:'Peak referential meaning with irregular prosodic pulse.'}, m:[98,18,12,10]},
+      {pct:25, short:{si:'පිරිත්',en:'Pirith'}, title:{si:'පිරිත් හා යාතිකා',en:'Pirith Chanting & Yathika'}, desc:{si:'කථනය සහ ගායනය අතර අතරමැදි ස්වර සීමාව.',en:'Heightened recitation tone creating communal rhythmic focus.'}, m:[76,55,48,72]},
+      {pct:50, short:{si:'නැළවිලි',en:'Lullabies'}, title:{si:'නැළවිලි ගී (Nalawili Gee)',en:'Lullabies / Motherese'}, desc:{si:'ළදරුවා සනසන සුමට ස්වර රේඛා හා පැද්දීමේ රිද්මය.',en:'Smooth undulating arcs and rocking visual meter (Falk 2004).'}, m:[48,82,70,74]},
+      {pct:75, short:{si:'පැල් කවි',en:'Folk Kavi'}, title:{si:'පැල් / ගොයම් / පාරු කවි',en:'Pal, Goyam & Paru Kavi'}, desc:{si:'සමාජ බැඳීම සහ වැඩ රිද්මය සමමුහුර්ත කරයි.',en:'Labor synchronization and poetic melodic arches (Dunbar 1996).'}, m:[58,86,82,88]},
+      {pct:100, short:{si:'ආලාපය',en:'Alap'}, title:{si:'රාග ආලාපය (Raga Alap)',en:'Classical Raga Alap'}, desc:{si:'වචන නොමැතිවම ස්වර මගින් ගැඹුරු රසය ප්‍රකාශ කරයි.',en:'Zero lexical words; pure melodic pitch grammar and Rasa.'}, m:[6,100,98,20]}
+    ];
+    function updateContinuum(val) {
+      const v = Number(val);
+      document.getElementById('cont-slider').value = v;
+      document.getElementById('c-pct').textContent = v + '%';
+      const idx = Math.round(v/25);
+      const st = CONT[idx];
+      document.getElementById('cont-chips').innerHTML = CONT.map((c,i)=>`<button class="btn xs ${i===idx?'active':''}" onclick="updateContinuum(${c.pct})">${tPlain(c.short)}</button>`).join('');
+      document.getElementById('c-title').innerHTML = t(st.title);
+      document.getElementById('c-desc').innerHTML = t(st.desc);
+      ['cm1','cm2','cm3','cm4'].forEach((id,i)=>{
+        document.getElementById(id+'-v').textContent = st.m[i]+'%';
+        document.getElementById(id+'-b').style.width = st.m[i]+'%';
+      });
+      drawContinuumWave(v/100);
+    }
+    function drawContinuumWave(n) {
+      const c = document.getElementById('cont-canvas');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      // Staff lines fade in
+      ctx.strokeStyle = `rgba(28,36,48,${0.06+n*0.22})`; ctx.lineWidth = 1;
+      [45,75,105,135].forEach(y=>{ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke();});
+      // Wave morphs from jagged speech to smooth melody
+      ctx.strokeStyle = n < 0.5 ? '#1D6F6D' : '#C86D3B'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let x=0;x<=c.width;x+=4) {
+        const jagged = Math.sin(x*0.09)*14 + Math.sin(x*0.23)*9;
+        const smooth = Math.sin(x*0.025)*38 + Math.sin(x*0.05)*10;
+        const y = 88 + jagged*(1-n) + smooth*n;
+        if (x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+
+    // Classroom
+    const DISC = [
+      {q:{si:'1. වචන වලට පෙර සංගීතය පැවතිණි යන මතය විග්‍රහ කරන්න.',en:'1. Evaluate Darwin & Brown’s Musilanguage hypothesis.'}, h:{si:'ළදරුවන්ගේ ප්‍රතිචාර සහ නැළවිලි උදාහරණ ලෙස ගන්න.',en:'Use infant vocalizations and lullabies as evidence.'}},
+      {q:{si:'2. Pinker ද, Savage ද, Mehr ද වඩාත් ප්‍රබල?',en:'2. Pinker vs. Savage et al. vs. Mehr et al. — which is stronger?'}, h:{si:'සමාජ බැඳීම සහ විශ්වීයත්වය සංසන්දනය කරන්න.',en:'Compare universality, social cohesion, and honest signaling.'}},
+      {q:{si:'3. Prosody නැතිවුවහොත් කථනයට කුමක් සිදුවේද?',en:'3. What happens if prosody is removed from speech?'}, h:{si:'හැඟීම් හා ප්‍රශ්නාර්ථ හඳුනාගැනීමට ස්වරය අත්‍යවශ්‍ය වේ.',en:'Intonation signals affect, irony, and syntax boundaries.'}},
+      {q:{si:'4. Aphasia රෝගීන්ට ගායනා කළ හැකි වීමේ වැදගත්කම කුමක්ද?',en:'4. How does singing in Aphasia inform Music Therapy?'}, h:{si:'විකල්ප ස්නායුක මාර්ග හරහා කථනය පුහුණු කළ හැක.',en:'Recruits intact right-hemisphere melodic networks.'}}
+    ];
+    const QUIZ = [
+      {q:{si:'1. Musilanguage ආකෘතිය ඉදිරිපත් කළේ කවුද?',en:'1. Who proposed the Musilanguage model?'}, opts:['Steven Brown (2000)','Steven Pinker','Robin Dunbar','Charles Darwin'], ans:0, exp:{si:'Brown (2000) පොදු Musilanguage මූලය ඉදිරිපත් කළේය.',en:'Brown (2000) argued language and music split from one root.'}},
+      {q:{si:'2. Auditory Cheesecake මතය කාගේද?',en:'2. Who coined "Auditory Cheesecake"?'}, opts:['Dean Falk','Steven Pinker (1997)','Aniruddh Patel','W. T. Fitch'], ans:1, exp:{si:'Pinker (1997) සංගීතය අතුරුඵලයක් ලෙස හැඳින්වීය.',en:'Pinker argued music is an evolutionary by-product.'}},
+      {q:{si:'3. Dunbar ගේ Vocal Grooming සීමාව ආසන්න වශයෙන් කීයද?',en:'3. Dunbar’s approximate group size threshold is:'}, opts:['15','50','150','1500'], ans:2, exp:{si:'ආසන්න වශයෙන් සාමාජිකයින් 150 ක් පමණ.',en:'Approximately 150 individuals.'}},
+      {q:{si:'4. GTTM ධුරාවලි සංගීත න්‍යාය ඉදිරිපත් කළේ කවුද?',en:'4. Who authored GTTM (1983)?'}, opts:['Lerdahl & Jackendoff','Darwin & Falk','Mehr & Savage','Mithen'], ans:0, exp:{si:'Lerdahl & Jackendoff (1983) සංගීතයේ ව්‍යුහය විග්‍රහ කළහ.',en:'Generative Theory of Tonal Music.'}},
+      {q:{si:'5. OPERA න්‍යායේ "E" යනු කුමක්ද?',en:'5. In Patel’s OPERA hypothesis, "E" stands for:'}, opts:['Entropy','Emotion','Evolution','Energy'], ans:1, exp:{si:'Emotion (හැඟීම්) මොළයේ ස්නායුක ඉගෙනීම ශක්තිමත් කරයි.',en:'Strong emotion drives neural plasticity.'}}
+    ];
+    const REFS = [
+      'Darwin, C. (1871). The Descent of Man, and Selection in Relation to Sex. John Murray.',
+      'Lerdahl, F., & Jackendoff, R. (1983). A Generative Theory of Tonal Music. MIT Press.',
+      'Dunbar, R. (1996). Grooming, Gossip, and the Evolution of Language. Harvard Univ. Press.',
+      'Pinker, S. (1997). How the Mind Works. W. W. Norton & Company.',
+      'Brown, S. (2000). The "musilanguage" model of music evolution. In The Origins of Music. MIT Press.',
+      'Falk, D. (2004). Prelinguistic evolution in early hominins: Whence motherese? BBS, 27(4).',
+      'Mithen, S. (2005). The Singing Neanderthals. Weidenfeld & Nicolson.',
+      'Patel, A. D. (2008). Music, Language, and the Brain. Oxford University Press.',
+      'Fitch, W. T. (2010). The Evolution of Language. Cambridge University Press.',
+      'Mehr, S. A. et al. (2021). Origins of music in credible signaling. BBS, 44, e60.',
+      'Savage, P. E. et al. (2021). Music as a coevolved system for social bonding. BBS, 44, e59.'
+    ];
+
+    function renderClassZone() {
+      document.getElementById('disc-grid').innerHTML = DISC.map(d=>`<div class="card"><div class="small"><strong>${t(d.q)}</strong></div><details class="deep-theory" style="margin-top:8px;"><summary>${lang==='en'?'Lecturer Hint':'සාකච්ඡා ඉඟිය'}</summary><div class="dt-body">${t(d.h)}</div></details></div>`).join('');
+      const sc = Object.entries(quizAns).filter(([i,a])=>Number(a)===QUIZ[i].ans).length;
+      document.getElementById('quiz-score').textContent = `${sc} / ${QUIZ.length}`;
+      document.getElementById('quiz-wrap').innerHTML = QUIZ.map((q,qi)=>`<div class="card-soft"><div class="small" style="font-weight:700;margin-bottom:8px;">${t(q.q)}</div><div class="grid-2" style="gap:8px;">${q.opts.map((o,oi)=>{let c='quiz-opt';if(quizAns[qi]!==undefined){if(oi===q.ans)c+=' correct';else if(oi===quizAns[qi])c+=' wrong';}return `<button class="${c}" onclick="quizAns[${qi}]=${oi};renderClassZone();">${o}</button>`;}).join('')}</div>${quizAns[qi]!==undefined?`<div class="xs muted" style="margin-top:8px;">${t(q.exp)}</div>`:''}</div>`).join('');
+      document.getElementById('refs-wrap').innerHTML = REFS.map(r=>`<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;"><span class="font-en xs">${r}</span><button class="btn xs no-print" onclick="copyText('${r.replace(/'/g,"\\'")}')">Copy APA</button></div>`).join('');
+    }
+    function resetQuiz() { quizAns = {}; renderClassZone(); }
+    function copyText(str) {
+      const ta = document.createElement('textarea'); ta.value = str; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      const tEl = document.getElementById('toast'); tEl.textContent = 'Citation copied!'; tEl.classList.add('show');
+      setTimeout(()=>tEl.classList.remove('show'), 2200);
+    }
+
+    function setLang(l) {
+      lang = l;
+      document.body.setAttribute('data-lang', l);
+      ['si','en','bi'].forEach(k=>document.getElementById('lbtn-'+k).classList.toggle('active', k===l));
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const k = el.getAttribute('data-key');
+        if (TXT[k]) el.innerHTML = t(TXT[k]);
+      });
+      renderEras(); renderComp(); renderOpera();
+      setBrainCond(document.getElementById('bc-aphasia').classList.contains('active')?'aphasia':document.getElementById('bc-amusia').classList.contains('active')?'amusia':'healthy');
+      pickSpot('broca');
+      updateContinuum(document.getElementById('cont-slider').value);
+      renderClassZone();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCanvas();
+      drawPreset('lullaby');
+      updateLarynx(50);
+      updateMusilanguage(60);
+      renderGroom();
+      tickEntrain();
+      renderPoll();
+      setLang('bi');
+    });
+  </script>
+</body>
+</html>
